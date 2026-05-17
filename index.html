@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Smart Home Dashboard | פרויקט HTML CSS JS</title>
+
+  <meta
+    name="description"
+    content="דשבורד בית חכם מקצועי עם HTML CSS JavaScript, עיצוב UI/UX מתקדם, נגישות, מצב כהה ובהיר ואינטראקציות חכמות."
+  />
+
+  <meta name="keywords" content="HTML, CSS, JavaScript, Smart Home, Dashboard, UI UX, Frontend Project" />
+  <meta name="author" content="Osher Asulin" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="Smart Home Dashboard" />
+  <meta property="og:description" content="פרויקט Frontend מקצועי להצגה בקורות חיים." />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#mainContent">דלגי לתוכן הראשי</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+  </div>
+
+  <main class="app-shell" id="mainContent">
+    <aside class="sidebar glass-card" aria-label="תפריט ניווט ראשי">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⌁</span>
+        <div>
+          <h1>SmartHome</h1>
+          <p>Control Center</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-link active" href="#">סקירה כללית</a>
+        <a class="nav-link" href="#">מכשירים</a>
+        <a class="nav-link" href="#">אבטחה</a>
+        <a class="nav-link" href="#">צריכת חשמל</a>
+      </nav>
+
+      <section class="user-box" aria-label="פרטי משתמש">
+        <div class="avatar" aria-hidden="true">O</div>
+        <div>
+          <strong>Osher</strong>
+          <span>Premium Home</span>
+        </div>
+      </section>
+    </aside>
+
+    <section class="dashboard">
+      <header class="topbar glass-card">
+        <div>
+          <p class="eyebrow">ברוכה הבאה</p>
+          <h2>לוח בקרה לבית חכם</h2>
+          <p class="muted">שליטה חכמה בתאורה, אבטחה, מיזוג וצריכת חשמל.</p>
+        </div>
+
+        <div class="top-actions">
+          <div class="time-card" aria-label="שעה נוכחית">
+            <span id="currentTime">00:00</span>
+            <small>זמן מקומי</small>
+          </div>
+
+          <button class="icon-button" id="themeToggle" type="button" aria-label="החלפת מצב כהה ובהיר">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="נתוני מערכת">
+        <article class="stat-card glass-card">
+          <span class="stat-label">צריכת חשמל</span>
+          <strong><span id="energyValue">68</span>%</strong>
+          <div class="progress" aria-hidden="true">
+            <span id="energyBar"></span>
+          </div>
+        </article>
+
+        <article class="stat-card glass-card">
+          <span class="stat-label">מכשירים פעילים</span>
+          <strong id="activeDevices">3</strong>
+          <p class="muted">מתוך 4 מכשירים</p>
+        </article>
+
+        <article class="stat-card glass-card">
+          <span class="stat-label">טמפרטורה</span>
+          <strong><span id="temperatureValue">23</span>°</strong>
+          <p class="muted">מצב נוח לבית</p>
+        </article>
+      </section>
+
+      <section class="devices-grid" aria-label="שליטה במכשירים">
+        <article class="device-card glass-card is-on" data-device="light">
+          <div class="device-top">
+            <div>
+              <span class="device-icon" aria-hidden="true">💡</span>
+              <h3>תאורה בסלון</h3>
+            </div>
+
+            <label class="switch">
+              <input class="device-toggle" type="checkbox" checked aria-label="הפעלה וכיבוי תאורה בסלון" />
+              <span></span>
+            </label>
+          </div>
+
+          <label class="range-label" for="lightRange">עוצמת תאורה</label>
+          <input id="lightRange" class="range-input" type="range" min="0" max="100" value="72" />
+        </article>
+
+        <article class="device-card glass-card is-on" data-device="ac">
+          <div class="device-top">
+            <div>
+              <span class="device-icon" aria-hidden="true">❄️</span>
+              <h3>מזגן</h3>
+            </div>
+
+            <label class="switch">
+              <input class="device-toggle" type="checkbox" checked aria-label="הפעלה וכיבוי מזגן" />
+              <span></span>
+            </label>
+          </div>
+
+          <label class="range-label" for="tempRange">טמפרטורה</label>
+          <input id="tempRange" class="range-input" type="range" min="16" max="30" value="23" />
+        </article>
+
+        <article class="device-card glass-card is-on" data-device="security">
+          <div class="device-top">
+            <div>
+              <span class="device-icon" aria-hidden="true">🛡️</span>
+              <h3>מערכת אבטחה</h3>
+            </div>
+
+            <label class="switch">
+              <input class="device-toggle" type="checkbox" checked aria-label="הפעלה וכיבוי מערכת אבטחה" />
+              <span></span>
+            </label>
+          </div>
+
+          <p class="status good">הבית מוגן</p>
+        </article>
+
+        <article class="device-card glass-card" data-device="music">
+          <div class="device-top">
+            <div>
+              <span class="device-icon" aria-hidden="true">🎵</span>
+              <h3>מערכת מוזיקה</h3>
+            </div>
+
+            <label class="switch">
+              <input class="device-toggle" type="checkbox" aria-label="הפעלה וכיבוי מערכת מוזיקה" />
+              <span></span>
+            </label>
+          </div>
+
+          <label class="range-label" for="musicRange">ווליום</label>
+          <input id="musicRange" class="range-input" type="range" min="0" max="100" value="35" />
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

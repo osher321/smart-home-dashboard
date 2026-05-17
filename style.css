@@ -1,0 +1,529 @@
+/* ==============================
+   הגדרות בסיס לכל האתר
+================================= */
+
+:root {
+  --bg: #070a14;
+  --text: #f8fafc;
+  --muted: #a8b3cf;
+  --card: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --primary: #7c5cff;
+  --secondary: #00d4ff;
+  --success: #43f59b;
+  --danger: #ff6b8a;
+  --shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+  --radius-xl: 2rem;
+  --radius-lg: 1.4rem;
+  --transition: 220ms ease;
+}
+
+body.light-mode {
+  --bg: #edf2ff;
+  --text: #121826;
+  --muted: #5d6680;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(20, 30, 60, 0.1);
+  --shadow: 0 1.5rem 4rem rgba(42, 57, 100, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ==============================
+   נגישות
+================================= */
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  right: 1rem;
+  z-index: 999;
+  padding: 0.8em 1em;
+  border-radius: 1em;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+button,
+input,
+a {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 0.18rem solid var(--secondary);
+  outline-offset: 0.25rem;
+}
+
+/* ==============================
+   רקע יוקרתי
+================================= */
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  width: 22rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(6rem);
+  opacity: 0.55;
+  animation: floatOrb 9s infinite alternate ease-in-out;
+}
+
+.orb-one {
+  top: -7rem;
+  right: -6rem;
+  background: var(--primary);
+}
+
+.orb-two {
+  bottom: -7rem;
+  left: -5rem;
+  background: var(--secondary);
+}
+
+.orb-three {
+  top: 35%;
+  left: 35%;
+  width: 16rem;
+  background: #ff4fd8;
+  opacity: 0.22;
+}
+
+@keyframes floatOrb {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(2rem, -1.5rem, 0) scale(1.08);
+  }
+}
+
+/* ==============================
+   מבנה כללי
+================================= */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 18rem 1fr;
+  gap: 1.5rem;
+  width: min(90rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1rem 0;
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: var(--card);
+  border: 0.0625rem solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(1.4rem);
+}
+
+.sidebar {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  min-height: calc(100vh - 2rem);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  aspect-ratio: 1;
+  border-radius: 1.1rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.brand h1,
+.brand p,
+.topbar h2,
+.topbar p,
+.device-card h3 {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 1.3rem;
+}
+
+.brand p,
+.muted,
+.stat-label,
+.range-label,
+.user-box span {
+  color: var(--muted);
+}
+
+.nav-menu {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.nav-link {
+  padding: 0.9em 1em;
+  border-radius: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  transform: translateX(-0.2rem);
+}
+
+.user-box {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  font-weight: 800;
+}
+
+/* ==============================
+   אזור התוכן
+================================= */
+
+.dashboard {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.topbar {
+  padding: clamp(1rem, 2vw, 1.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.topbar h2 {
+  margin-top: 0.25em;
+  font-size: clamp(1.7rem, 4vw, 3rem);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.time-card {
+  min-width: 7.2rem;
+  padding: 0.85em 1em;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.time-card span {
+  display: block;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.time-card small {
+  color: var(--muted);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 3.3rem;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 1rem 2rem rgba(0, 212, 255, 0.18);
+  transition: transform var(--transition), filter var(--transition);
+}
+
+.icon-button:hover {
+  transform: translateY(-0.15rem) scale(1.03);
+  filter: brightness(1.08);
+}
+
+/* ==============================
+   כרטיסי סטטיסטיקה
+================================= */
+
+.stats-grid,
+.devices-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-card {
+  padding: 1.25rem;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 0.35em;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.progress {
+  height: 0.65rem;
+  margin-top: 1rem;
+  border-radius: 100rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.progress span {
+  display: block;
+  width: 68%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  transition: width var(--transition);
+}
+
+/* ==============================
+   כרטיסי מכשירים
+================================= */
+
+.devices-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.device-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.3rem;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.device-card::before {
+  content: "";
+  position: absolute;
+  inset: auto -20% -45% -20%;
+  height: 8rem;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.25), transparent 68%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.device-card:hover {
+  transform: translateY(-0.35rem);
+  border-color: rgba(0, 212, 255, 0.35);
+}
+
+.device-card.is-on::before {
+  opacity: 1;
+}
+
+.device-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.device-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3.4rem;
+  aspect-ratio: 1;
+  margin-bottom: 0.8rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 1.7rem;
+}
+
+.status {
+  position: relative;
+  z-index: 1;
+  margin: 1.2rem 0 0;
+  font-weight: 800;
+}
+
+.status.good {
+  color: var(--success);
+}
+
+/* ==============================
+   מתגים וטווחים
+================================= */
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 3.4rem;
+  height: 1.8rem;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch span {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border-radius: 100rem;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background var(--transition);
+}
+
+.switch span::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 1.3rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  transition: transform var(--transition);
+}
+
+.switch input:checked + span {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+}
+
+.switch input:checked + span::before {
+  transform: translateX(-1.55rem);
+}
+
+.range-label {
+  display: block;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--secondary);
+}
+
+/* ==============================
+   רספונסיביות
+================================= */
+
+@media (max-width: 62em) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    min-height: auto;
+  }
+
+  .nav-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 48em) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats-grid,
+  .devices-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 34em) {
+  .app-shell {
+    width: min(100% - 1rem, 90rem);
+  }
+
+  .nav-menu {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   הפחתת תנועה למי שמעדיף
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
