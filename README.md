@@ -15,3 +15,5 @@ Modern Smart Home Dashboard built with:
 - Modern Glassmorphism Design
 - Accessibility
 - SEO Friendly
+
+https://osher321.github.io/smart-home-dashboard/
